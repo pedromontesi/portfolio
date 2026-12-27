@@ -131,6 +131,32 @@ export function Content() {
           />
         </div>
         </Reveal>
+
+      <Reveal>
+        <div className="px-8">
+          <div className="mb-4 mt-4">
+            <h3 className="text-graphite text-2xl font-semibold">Desenvolvedor Full-Stack - Freelancer — provas2.study</h3>
+            <span className="text-graphite">2026</span>
+          </div>
+
+        <AnimatedList
+          accentColor="var(--color-primary)"
+          staggerDelay={0.12}
+          showGradients={false}
+          displayScrollbar={false}
+          items={[
+            'Desenvolvimento de uma plataforma modular com HTML, CSS e TypeScript, contendo 2 módulos, 45 tópicos e 7 simulados com 452 questões e correção automática.',
+            'Implementação de autenticação via Google OAuth e controle de acesso por turma, utilizando Supabase, PostgreSQL e políticas de Row Level Security (RLS) para proteção de conteúdos pagos.',
+            'Estruturação do conteúdo em arquivos JSON independentes, facilitando a expansão da plataforma sem alterações na lógica principal.',
+            'Desenvolvimento de interface responsiva com CSS modular, temas claro e escuro e componentes reutilizáveis.',
+            'Publicação via cPanel, incluindo configuração de domínio, DNS e certificados SSL.'
+          ]}
+        />
+        </div>
+
+
+        </Reveal>
+
       </div>
 
       <div id="projects" className="relative z-10 pb-16">
