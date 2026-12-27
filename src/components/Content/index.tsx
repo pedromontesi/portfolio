@@ -1,5 +1,6 @@
 import { Container } from "../Container";
 import { Reveal } from '../Reveal';
+import { SocialLinks } from '../SocialLinks';
 import { ProjectShowcase } from '../ProjectShowcase';
 import { AccordionGallery, AnimatedList, LogoLoop } from '../react-bits';
 
@@ -42,6 +43,28 @@ const techLogos = [
 ];
 
 
+const whatsappUrl =
+  'https://wa.me/5521967508895?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Quero%20um%20or%C3%A7amento%20para%20meu%20e-commerce.';
+
+const services = [
+  {
+    title: 'Loja VTEX (IO e FastStore)',
+    description: 'Desenvolvimento e ajustes de componentes, layout, vitrine (PLP), página de produto (PDP) e checkout.',
+  },
+  {
+    title: 'WordPress e WooCommerce',
+    description: 'Temas para loja virtual, com blocos e estilos sob medida.',
+  },
+  {
+    title: 'Landing pages e sites',
+    description: 'Páginas responsivas em React e TypeScript para divulgar produtos e serviços.',
+  },
+  {
+    title: 'Correções e melhorias',
+    description: 'Bugs de layout e de funcionamento em lojas que já estão no ar.',
+  },
+];
+
 const galleryItems = [
   { image: '/projects/mottu.webp', label: 'Mottu Store', link: 'https://www.loja.mottu.com.br/' },
   { image: '/projects/santuario.webp', label: 'Santuário Nacional', link: 'https://www.lojasantuarionacional.com.br/' },
@@ -54,6 +77,24 @@ export function Content() {
     <Container>
 
   <div id="about" className="bg-neutral-100 p-10">
+        <div className="px-8 pb-8 text-graphite">
+          <h1 className="text-4xl font-bold">
+            Desenvolvedor freelancer de <span className="text-primary">e-commerce</span>
+          </h1>
+          <p className="mt-4 text-xl">
+            Lojas virtuais em VTEX e WooCommerce, landing pages e correções para quem vende online.
+          </p>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block rounded-xl bg-graphite px-6 py-3 font-semibold text-white"
+          >
+            Pedir orçamento no WhatsApp
+          </a>
+          <SocialLinks className="mt-6" />
+        </div>
+
         <Reveal>
           <div className="relative z-10 px-8">
           <AccordionGallery
@@ -102,6 +143,20 @@ export function Content() {
       </div>
   </div>
 
+
+      <section id="services" className="relative z-10 mt-16 px-8 text-graphite">
+        <h2 className="text-4xl">
+          Serviços para <span className="text-primary font-bold">lojas virtuais</span>
+        </h2>
+        <ul className="mt-8 grid gap-6 md:grid-cols-2">
+          {services.map(service => (
+            <li key={service.title} className="rounded-2xl bg-neutral-100 p-6">
+              <h3 className="text-2xl font-semibold">{service.title}</h3>
+              <p className="mt-2">{service.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div id="experience" className="relative z-10 pb-16 mt-16">
         <Reveal>

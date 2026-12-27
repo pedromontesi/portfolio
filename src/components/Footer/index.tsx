@@ -1,5 +1,6 @@
 // import styles from '.style.module.scss';
 import { Container } from "../Container";
+import { SocialLinks } from '../SocialLinks';
 import { FallingText } from '../react-bits';
 import { HiArrowSmUp } from "react-icons/hi";
 
@@ -21,6 +22,7 @@ export function Footer ({ item1, item2, item3, item4 }: FooterProps) {
           {item4}
         </a></li>
       </ul>
+      <SocialLinks className="mt-6" />
     <div className="mt-8 flex items-center gap-1 bg-graphite">
       <a href="#top" className="text-primary flex gap-1 items-center"><HiArrowSmUp color="#fff" />Voltar ao Topo</a>
     </div >
