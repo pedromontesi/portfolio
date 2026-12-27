@@ -76,7 +76,7 @@ export function Content() {
   return (
     <Container>
 
-  <div id="about" className="bg-neutral-100 p-10">
+  <div id="about" className="bg-neutral-100 min-[600px]:p-10 pt-10">
         <div className="px-8 pb-8 text-graphite">
           <h1 className="text-4xl font-bold">
             Desenvolvedor freelancer de <span className="text-primary">e-commerce</span>
@@ -96,7 +96,7 @@ export function Content() {
         </div>
 
         <Reveal>
-          <div className="relative z-10 px-8">
+          <div className="relative z-10 max-[600px]:pt-10 px-8">
           <AccordionGallery
             items={galleryItems}
             defaultIndex={0}
