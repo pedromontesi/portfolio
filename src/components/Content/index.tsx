@@ -1,5 +1,7 @@
 import { Container } from "../Container";
-import { AnimatedList, DecryptedText, LogoLoop, MagicBento, Waves } from '../react-bits';
+import { Reveal } from '../Reveal';
+import { ProjectShowcase } from '../ProjectShowcase';
+import { AccordionGallery, AnimatedList, LogoLoop } from '../react-bits';
 
 import {
   SiReact,
@@ -21,101 +23,68 @@ import {
 } from 'react-icons/si';
 
 const techLogos = [
-  { node: <SiReact color="var(--color-rainbow-1)" />, title: 'React' },
-  { node: <SiTypescript color="var(--color-rainbow-2)" />, title: 'TypeScript' },
-  { node: <SiNodedotjs color="var(--color-rainbow-3)" />, title: 'Node.js' },
-  { node: <SiPhp color="var(--color-rainbow-4)" />, title: 'PHP' },
-  { node: <SiPython color="var(--color-rainbow-5)" />, title: 'Python' },
-  { node: <SiWordpress color="var(--color-rainbow-6)" />, title: 'WordPress' },
-  { node: <SiOpenjdk color="var(--color-rainbow-1)" />, title: 'Java' },
-  { node: <SiSpring color="var(--color-rainbow-2)" />, title: 'Spring' },
-  { node: <SiPrisma color="var(--color-rainbow-3)" />, title: 'Prisma' },
-  { node: <SiSymfony color="var(--color-rainbow-4)" />, title: 'Symfony' },
-  { node: <SiDocker color="var(--color-rainbow-5)" />, title: 'Docker' },
-  { node: <SiMysql color="var(--color-rainbow-6)" />, title: 'MySQL' },
-  { node: <SiLinux color="var(--color-rainbow-1)" />, title: 'Linux' },
-  { node: <SiSass color="var(--color-rainbow-2)" />, title: 'Sass' },
-  { node: <SiFigma color="var(--color-rainbow-3)" />, title: 'Figma' },
-  { node: <SiGulp color="var(--color-rainbow-4)" />, title: 'Gulp' },
+  { node: <SiReact color="var(--color-primary)" />, title: 'React' },
+  { node: <SiTypescript color="var(--color-primary)" />, title: 'TypeScript' },
+  { node: <SiNodedotjs color="var(--color-primary)" />, title: 'Node.js' },
+  { node: <SiPhp color="var(--color-primary)" />, title: 'PHP' },
+  { node: <SiPython color="var(--color-primary)" />, title: 'Python' },
+  { node: <SiWordpress color="var(--color-primary)" />, title: 'WordPress' },
+  { node: <SiOpenjdk color="var(--color-primary)" />, title: 'Java' },
+  { node: <SiSpring color="var(--color-primary)" />, title: 'Spring' },
+  { node: <SiPrisma color="var(--color-primary)" />, title: 'Prisma' },
+  { node: <SiSymfony color="var(--color-primary)" />, title: 'Symfony' },
+  { node: <SiDocker color="var(--color-primary)" />, title: 'Docker' },
+  { node: <SiMysql color="var(--color-primary)" />, title: 'MySQL' },
+  { node: <SiLinux color="var(--color-primary)" />, title: 'Linux' },
+  { node: <SiSass color="var(--color-primary)" />, title: 'Sass' },
+  { node: <SiFigma color="var(--color-primary)" />, title: 'Figma' },
+  { node: <SiGulp color="var(--color-primary)" />, title: 'Gulp' },
 ];
 
 
-const projects = [
-  {
-    label: 'Projeto pessoal',
-    title: 'Greenville',
-    description: 'Site de imobiliária feito com React, TypeScript e SCSS Modules.',
-    href: 'https://greenville-sage.vercel.app/'
-  },
-  {
-    label: 'Projeto pessoal',
-    title: 'Xadrez',
-    description: 'Registro de jogadas e aberturas com React, TypeScript e Sass.',
-  },
-  {
-    label: 'Destaque',
-    title: 'Watch Party',
-    description: 'App para assistir em grupo em tempo real, com React 19, TypeScript, Vite, Socket.IO e WebRTC.',
-    href: 'https://watch-party-qks5.onrender.com/'
-  },
-  {
-    label: 'GitHub',
-    title: 'Mais projetos',
-    description: 'Veja o restante no meu GitHub.',
-    href: 'https://github.com/pedromontesi',
-  },
-  {
-    label: 'Destaque',
-    title: 'API de Pessoas',
-    description: 'API REST para CRUD de pessoas, desenvolvida em TypeScript + Express, com POO e alguns design patterns, e persistência em PostgreSQL via pg',
-    href: 'https://github.com/pedromontesi/person-api'
-  },
-].map((card, index) => ({
-  ...card,
-  color: '#0a0a0a',
-  glowColor: `var(--color-rainbow-${(index % 6) + 1}-rgb)`,
-}));
+const galleryItems = [
+  { image: '/projects/mottu.webp', label: 'Mottu Store', link: 'https://www.loja.mottu.com.br/' },
+  { image: '/projects/santuario.webp', label: 'Santuário Nacional', link: 'https://www.lojasantuarionacional.com.br/' },
+  { image: '/projects/skechers.webp', label: 'Skechers', link: 'https://www.skechers.com.br/' },
+  { image: '/projects/provas2study.webp', label: 'Provas2Study', link: 'https://provas2.study/' },
+];
 
 export function Content() {
   return (
     <Container>
-      <Waves
-        lineColor="#fff" /* var(--color-rainbow-1) — canvas não lê CSS vars, valor resolvido aqui */
-        backgroundColor="rgb(255, 255, 255, 0)"
-        waveSpeedX={0.0125}
-        waveSpeedY={0.01}
-        waveAmpX={40}
-        waveAmpY={20}
-        friction={0.9}
-        tension={0.01}
-        maxCursorMove={120}
-        xGap={12}
-        yGap={36}
-      />
 
+  <div id="about" className="bg-neutral-100 p-10">
+        <Reveal>
+          <div className="relative z-10 px-8">
+          <AccordionGallery
+            items={galleryItems}
+            defaultIndex={0}
+            expandRatio={0.6}
+            height={440}
+            parallax={0}
+            accentColor="var(--color-primary)"
+            trigger="hover"
+            overlayColor="#0b0b0c"
+          />
+        </div>
+        </Reveal>
 
-      <div  id="about" className="mt-16 flex justify-start items-center text-6xl p-8">
-        <DecryptedText
-          text="João Monteiro"
-          animateOn="view"
-          revealDirection="start"
-          sequential
-          speed={120}
-          useOriginalCharsOnly={false}
-          className="text-white"
-          encryptedClassName="text-neutral-500"
-        />
-      </div>
-
-      <div>
-        <h2 className="text-white text-4xl p-8">
-
-          Sou <span className="text-rainbow-pastel font-bold">desenvolvedor fullstack</span>, estudo Análise e Desenvolvimento de Sistemas. Já trabalhei com e-commerces de <span className="text-rainbow-pastel font-bold">grandes marcas</span> e hoje foco em <span className="text-rainbow-pastel font-bold">React</span>, <span className="text-rainbow-pastel font-bold">TypeScript</span> e <span className="text-rainbow-pastel font-bold">Node.js</span>, com conhecimento também em <span className="text-rainbow-pastel font-bold">PHP</span> e <span className="text-rainbow-pastel font-bold">Python</span>.
-
-          Nas horas livres, crio projetos pessoais para aprender, como um app de watch party com WebRTC. Gosto de código limpo e de estar sempre estudando algo novo.
-
-        </h2>
-      </div>
+      <Reveal>
+        <div>
+        <div className="space-y-4 p-8 text-2xl leading-relaxed text-graphite">
+          <p>
+            Sou <span className="text-primary font-bold">desenvolvedor fullstack</span> e
+            estudante de Análise e Desenvolvimento de Sistemas, com experiência em
+            e-commerces de <span className="text-primary font-bold">grandes marcas</span>.
+            Trabalho com{' '}
+            <span className="text-primary font-bold">React, TypeScript, Node.js, PHP e Python</span>,
+            além de <span className="text-primary font-bold">Laravel, Astro e WordPress</span>.
+            Nas horas livres, crio projetos para aprender, como um app de watch party
+            com WebRTC. Gosto de código limpo e estou sempre estudando algo novo.
+          </p>
+        </div>
+        </div>
+      </Reveal>
 
       <div className="relative z-10 p-8">
         <LogoLoop
@@ -127,30 +96,29 @@ export function Content() {
           hoverSpeed={0}
           scaleOnHover
           fadeOut
-          fadeOutColor="#000000"
+          fadeOutColor="#f5f5f5"
           ariaLabel="Tecnologias que utilizo"
         />
       </div>
+  </div>
 
 
       <div id="experience" className="relative z-10 pb-16 mt-16">
-        <h2 className="text-white text-4xl p-8">
-          Minha <span className="text-rainbow-pastel font-bold">experiência</span>
+        <Reveal>
+          <h2 className="text-graphite text-4xl p-8">
+          Minha <span className="text-primary font-bold">experiência</span>
         </h2>
+        </Reveal>
 
+        <Reveal>
         <div className="px-8">
           <div className="mb-4">
-            <h3 className="text-white text-2xl font-semibold">Desenvolvedor Full-Stack — Avanti Desenvolvimento de Sistemas LTDA</h3>
-            <span className="text-neutral-400">2025 – 2026</span>
+            <h3 className="text-graphite text-2xl font-semibold">Desenvolvedor Full-Stack — Avanti Desenvolvimento de Sistemas LTDA</h3>
+            <span className="text-graphite">2025 – 2026</span>
           </div>
 
           <AnimatedList
-            accentColors={[
-              'var(--color-rainbow-1)',
-              'var(--color-rainbow-2)',
-              'var(--color-rainbow-3)',
-              'var(--color-rainbow-4)',
-            ]}
+            accentColor="var(--color-primary)"
             staggerDelay={0.12}
             showGradients={false}
             displayScrollbar={false}
@@ -162,26 +130,24 @@ export function Content() {
             ]}
           />
         </div>
+        </Reveal>
       </div>
 
       <div id="projects" className="relative z-10 pb-16">
-        <h2 className="text-white text-4xl p-8 mt-16">
-          Meus <span className="text-rainbow-pastel font-bold">projetos em destaque</span>
+        <Reveal>
+          <h2 className="text-graphite text-4xl p-8 mt-16">
+          Meu <span className="text-primary font-bold">Portfólio</span>
         </h2>
-        <MagicBento
-          textAutoHide={true}
-          enableStars={false}
-          enableSpotlight={false}
-          enableBorderGlow={true}
-          enableTilt
-          cards={projects}
-          enableMagnetism={false}
-          clickEffect={false}
-          spotlightRadius={400}
-          particleCount={12}
-          glowColor="var(--color-rainbow-1-rgb)"
-          disableAnimations={false}
-        />
+        </Reveal>
+        <ProjectShowcase />
+        <a
+          href="https://github.com/pedromontesi"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block text-primary font-semibold px-8 pt-4"
+        >
+          Ver mais projetos no GitHub
+        </a>
       </div>
     </Container>
   );

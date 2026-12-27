@@ -14,10 +14,10 @@ export function Header({ item1, item2, item3, item4 }: HeaderProps) {
     <Container>
       <div className={`${styles['nav-container']} flex flex-wrap items-center justify-between p-8`}>
         <ul className="flex flex-wrap gap-8">
-          <li className="text-neutral-100"><a href="#about">{item1}</a></li>
-          <li className="text-neutral-100"><a href="#experience">{item2}</a></li>
-          <li className="text-neutral-100"><a href="#projects">{item3}</a></li>
-          <li className="text-neutral-100">
+          <li className="text-graphite"><a href="#about">{item1}</a></li>
+          <li className="text-graphite"><a href="#experience">{item2}</a></li>
+          <li className="ttext-graphite"><a href="#projects">{item3}</a></li>
+          <li className="text-graphite">
             <a href="https://wa.me/+5521967508895" target="_blank" rel="noopener noreferrer">
               {item4}
             </a>
@@ -27,7 +27,7 @@ export function Header({ item1, item2, item3, item4 }: HeaderProps) {
         <HoldButton
           doneLabel=""
           backgroundColor="#27272a"
-          fillColor="var(--gradient-rainbow-pastel)"
+          fillColor="var(--color-primary)"
           textColor="#f5f5f5"
           fillTextColor="#ffffff"
           size="md"

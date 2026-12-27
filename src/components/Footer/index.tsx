@@ -13,7 +13,7 @@ type FooterProps = {
 export function Footer ({ item1, item2, item3, item4 }: FooterProps) {
   return (
     <Container>
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-col gap-2 bg-graphite">
         <li><a href="#about">{item1}</a></li>
         <li><a href="#experience">{item2}</a></li>
         <li><a href="#projects">{item3}</a></li>
@@ -21,11 +21,11 @@ export function Footer ({ item1, item2, item3, item4 }: FooterProps) {
           {item4}
         </a></li>
       </ul>
-    <div className="mt-8 flex items-center gap-1">
-      <a href="#top" className="text-rainbow-pastel flex gap-1 items-center"><HiArrowSmUp color="#fff" />Voltar ao Topo</a>
-    </div>
+    <div className="mt-8 flex items-center gap-1 bg-graphite">
+      <a href="#top" className="text-primary flex gap-1 items-center"><HiArrowSmUp color="#fff" />Voltar ao Topo</a>
+    </div >
       <FallingText
-        text={`Feito com <3 por mim :D`}
+        text={`Feito com <3 por mim`}
         highlightWords={["Feito", "Bits", "<3", ":D"]}
         trigger="scroll"
         backgroundColor="transparent"

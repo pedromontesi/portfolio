@@ -36,7 +36,7 @@ const FallingText: React.FC<FallingTextProps> = ({
       .map(word => {
         const isHighlighted = highlightWords.some(hw => word.startsWith(hw));
         return `<span
-          class="inline-block mx-[2px] select-none ${isHighlighted ? 'text-rainbow-pastel font-bold' : ''}"
+          class="inline-block mx-[2px] select-none ${isHighlighted ? 'text-primary font-bold' : ''}"
         >
           ${word}
         </span>`;

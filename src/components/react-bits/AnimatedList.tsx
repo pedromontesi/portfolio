@@ -39,7 +39,7 @@ export interface AnimatedListProps {
   initialSelectedIndex?: number;
   staggerDelay?: number;
   accentColor?: string;
-  /** Cicla uma cor por item (ex.: paleta rainbow pastel); tem prioridade sobre accentColor */
+  /** Cicla uma cor por item (paleta); tem prioridade sobre accentColor */
   accentColors?: string[];
 }
 
@@ -121,7 +121,7 @@ const AnimatedList: React.FC<AnimatedListProps> = ({
               className={`flex items-start gap-3 rounded-2xl p-4 mb-3 border transition-colors duration-200 ${itemClassName}`}
               style={{
                 borderColor: selectedIndex === index ? colorFor(index) : 'rgba(255,255,255,0.08)',
-                backgroundColor: '#0a0a0a'
+                backgroundColor: '#27272a'
               }}
             >
               <span className="text-neutral-200 text-base leading-relaxed">{item}</span>
